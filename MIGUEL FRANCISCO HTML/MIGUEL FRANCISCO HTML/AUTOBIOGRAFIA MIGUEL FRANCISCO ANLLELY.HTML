@@ -1,0 +1,434 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Primera Web</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: white;
+            overflow-x: hidden;
+            position: relative;
+            background-color: #ffffff;
+        }
+
+        /* ✅ REGRESÉ LAS ONDAS PASTEL DE FONDO */
+        .fondo-ondas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-color: #fff;
+        }
+
+        .onda-color {
+            position: absolute;
+            width: 100%;
+            height: 22%;
+            background-repeat: repeat-x;
+            background-size: 100% 100%;
+        }
+
+        .onda1 {
+            background-color: #ffccd5;
+            clip-path: ellipse(70% 100% at 50% 0%);
+            top: 0;
+        }
+
+        .onda2 {
+            background-color: #d8f3dc;
+            clip-path: ellipse(70% 100% at 50% 0%);
+            top: 18%;
+        }
+
+        .onda3 {
+            background-color: #e0d4fd;
+            clip-path: ellipse(70% 100% at 50% 0%);
+            top: 36%;
+        }
+
+        .onda4 {
+            background-color: #caf0f8;
+            clip-path: ellipse(70% 100% at 50% 0%);
+            top: 54%;
+        }
+
+        .onda5 {
+            background-color: #fdffb6;
+            clip-path: ellipse(70% 100% at 50% 0%);
+            top: 72%;
+        }
+
+        /* Menú de navegación */
+        header {
+            background-color: rgba(255, 255, 255, 0.85);
+            color: #333;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 1px solid #eaeaea;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #555;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #b888d4;
+        }
+
+        /* Secciones */
+        section {
+            padding: 3rem 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 5rem 1.5rem;
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        /* Título grande */
+        h1 {
+            font-size: clamp(3rem, 10vw, 6rem);
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 0 0 10px #ff8fab, 0 0 20px #d8b4f8, 0 0 30px rgba(216, 180, 248, 0.5);
+            letter-spacing: 2px;
+        }
+
+        /* Títulos en negro como pediste */
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #000000 !important;
+            border-bottom: 2px solid #d8b4f8;
+            display: inline-block;
+        }
+
+        /* Foto de perfil */
+        .foto-perfil {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #f8c8dc;
+            box-shadow: 0 0 20px rgba(248, 200, 220, 0.5);
+        }
+
+        /* Estilo cuadro blanco */
+        .bio-texto {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: justify;
+            background-color: rgba(255, 255, 255, 0.95);
+            color: #333;
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid #d8b4f8;
+            box-shadow: 0 2px 10px rgba(255,255,255,0.1);
+        }
+
+        /* 🆕 CONTENEDOR DE FOTOS (pequeña y ahora) */
+        .fotos-contenedor {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .foto-item {
+            text-align: center;
+        }
+
+        .foto-item img {
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 3px solid #f8c8dc;
+            box-shadow: 0 0 15px rgba(248, 200, 220, 0.4);
+        }
+
+        .foto-item p {
+            margin-top: 0.5rem;
+            font-weight: bold;
+            color: #000;
+        }
+
+        /* 🆕 VIDEO DE BOXEO */
+        .video-contenedor {
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .video-contenedor video {
+            width: 100%;
+            max-width: 700px;
+            border-radius: 10px;
+            border: 3px solid #d8b4f8;
+            box-shadow: 0 0 15px rgba(216, 180, 248, 0.4);
+        }
+
+        /* RECUADRO DE LA FRASE CON ONDAS */
+        .frase-destacada {
+            position: relative;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #ffe8f0;
+            text-align: center;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-style: italic;
+            overflow: hidden;
+        }
+
+        .frase-destacada .onda-frase {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200%;
+            height: 120px;
+            background-repeat: repeat-x;
+            animation: moverOndasFrase 12s linear infinite;
+            opacity: 0.6;
+        }
+
+        .frase-destacada .onda1-frase {
+            background: #d8b4f8;
+            clip-path: ellipse(40% 60% at 50% 100%);
+        }
+
+        .frase-destacada .onda2-frase {
+            background: #f8c8dc;
+            clip-path: ellipse(35% 70% at 50% 100%);
+            animation-duration: 8s;
+            opacity: 0.5;
+        }
+
+        .frase-destacada .onda3-frase {
+            background: #c8e8ff;
+            clip-path: ellipse(45% 55% at 50% 100%);
+            animation-duration: 15s;
+            opacity: 0.4;
+        }
+
+        @keyframes moverOndasFrase {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .frase-destacada span {
+            position: relative;
+            z-index: 2;
+            font-weight: 900; /* ✅ NEGRITAS FUERTES EN LA FRASE */
+        }
+
+        .valores-lista {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            justify-content: center;
+        }
+
+        .valor {
+            background-color: #d8b4f8;
+            color: #fff;
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        /* Pie de página */
+        footer {
+            background-color: rgba(255, 255, 255, 0.95);
+            color: #555;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            position: relative;
+            z-index: 2;
+            border-top: 1px solid #eaeaea;
+        }
+    </style>
+</head>
+<body>
+    <!-- ✅ FONDO CON ONDAS PASTEL ACTIVADO -->
+    <div class="fondo-ondas">
+        <div class="onda-color onda1"></div>
+        <div class="onda-color onda2"></div>
+        <div class="onda-color onda3"></div>
+        <div class="onda-color onda4"></div>
+        <div class="onda-color onda5"></div>
+    </div>
+
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#sobre">Sobre Mí</a></li>
+                <li><a href="#metas">Metas y Sueños</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="inicio" class="hero">
+            <img src="C:\Users\anlly\OneDrive\Desktop\MIGUEL FRANCISCO HTML\mi foto.jpeg" alt="Mi foto" class="foto-perfil">
+            <h1>MI HISTORIA</h1>
+            <p style="font-size: 1.2rem; max-width: 700px; margin: 0 auto; color: #fff; text-shadow: 0 0 5px rgba(0,0,0,0.2);">
+                Autobiografía
+            </p>
+        </section>
+
+        <section id="sobre">
+            <h2>¿Quién soy?</h2>
+            <div class="bio-texto">
+                <p>Nací el 17 de febrero del año 2008. Crecí y viví dentro de una familia semi unida, llena de momentos que guardo con mucho cariño. Desde muy pequeña recuerdo pasar tardes enteras frente a la televisión, disfrutando de El Cordero Shaun siempre acompañada de mi gran tío, momentos que hoy atesoro mucho.</p>
+                <br>
+                <p>Mi infancia estuvo llena de alegría y compañía; siempre fui muy unida a mi hermana, jugábamos y compartíamos todo, y también disfrutaba mucho visitar al resto de mi familia y jugar con mis primos y primas. Desde entonces tuve una gran curiosidad: me encantaba aprender cosas nuevas y descubrir el mundo que me rodeaba.</p>
+
+                <!-- 🆕 FOTOS: PEQUEÑA Y AHORA -->
+                <div class="fotos-contenedor">
+                    <div class="foto-item">
+                        <img src="C:\Users\anlly\OneDrive\Desktop\MIGUEL FRANCISCO HTML\chiquis.jpeg" alt="Yo de pequeña">
+                        <p>Yo de pequeña 🧸</p>
+                    </div>
+                    <div class="foto-item">
+                        <img src="C:\Users\anlly\OneDrive\Desktop\MIGUEL FRANCISCO HTML\yo ahora.jpeg"
+alt="Yo actualmente">
+                        <p>Yo ahora ✨</p>
+                    </div>
+                </div>
+
+                <p>Hubo un momento que marcó el rumbo de mi vida: cuando mi madre me llevó por primera vez a conocer las instalaciones de los Delfines Militares. Desde ese instante nació en mí un gusto y un respeto enorme por esa vida, y supe que algún día quería formar parte de ella. Hoy ese deseo se ha transformado en mi meta más grande: quiero estudiar la carrera de Médico Cirujano en el Heroico Colegio Militar, para así servir a mi nación y ayudar a todas las personas que lo necesiten.</p>
+                <br>
+                <p>Mi paso por la escuela ha sido maravilloso, me ha permitido crecer y demostrar mi compromiso; año tras año logré obtener el primer lugar de aprovechamiento, porque aprender siempre ha sido una de mis pasiones.</p>
+                <br>
+                <p>En este camino he tenido la suerte de conocer a personas que me han dejado enseñanzas para toda la vida, especialmente maestros que transformaron mi forma de ver el mundo. Uno de ellos fue el profesor Iván, quien me enseñó que todo en la vida pasa y sucede por una razón. Él me mostró que incluso en algo tan sencillo como ver una comedia, podemos ir más allá, analizar y entender el propósito de las cosas. Lamentablemente solo pude compartir con él tres meses antes de que falleciera, pero lo que me enseñó se quedó conmigo para siempre.</p>
+                
+                <h3 style="color:#b888d4; margin:2rem 0 1rem;">Mis valores</h3>
+                <p>Para mí lo más importante son los principios que me guían día a día:</p>
+                <div class="valores-lista">
+                    <span class="valor">Honestidad</span>
+                    <span class="valor">Respeto</span>
+                    <span class="valor">Amor</span>
+                    <span class="valor">Valentía</span>
+                    <span class="valor">Empatía</span>
+                    <span class="valor">Esfuerzo</span>
+                </div>
+
+                <p>Hace algunos años decidí empezar a practicar boxeo, buscaba una forma de saber defenderme y también de retarme a mí misma. Lo que comenzó como una necesidad, se convirtió en una de mis grandes pasiones. Conocí personas maravillosas que hoy son mis mejores amigos, y me atreví a competir: he ganado medallas, trofeos e incluso un cinturón, cosas que jamás imaginé lograr cuando empecé.</p>
+
+                <!-- 🆕 VIDEO DE BOXEO -->
+                <div class="video-contenedor">
+                    <h4 style="color:#b888d4; margin-bottom:1rem; font-size:1.2rem;">Mi pasión: El Boxeo 🥊</h4>
+                    <video controls>
+                        <source src="C:\Users\anlly\OneDrive\Desktop\MIGUEL FRANCISCO HTML\VIDEO BOX.mp4"                        Tu navegador no soporta el video.
+                    </video>
+                </div>
+
+                <p>Quienes me conocen dicen que soy una persona disciplinada, alegre y que siempre busco el bienestar de los demás.</p>
+
+ <p>Además del boxeo, tengo 2 perritos que son mi alegría y compañía, y también me encanta mucho salir a correr, es algo que me ayuda a despejar la mente, sentirme libre y mantener siempre mi disciplina y buena condición física 🏃‍♀️🐶💖</p>
+<!-- 🆕 MIS PERROS 🐾 -->
+                <h3 style="color:#b888d4; margin:2rem 0 1rem; text-align:center;">Mis compañeros fieles 🐾</h3>
+                <div class="fotos-contenedor" style="gap: 3rem; justify-content: center; margin-bottom: 5rem;">
+                    <div class="foto-item">
+                        <img src="C:/Users/anlly/OneDrive/Desktop/MIGUEL FRANCISCO HTML/KOBACIN.jpeg" alt="KOBA">
+                        <p>Koba 🐕💙</p>
+                    </div>
+                    <div class="foto-item">
+                        <img src="C:/Users/anlly/OneDrive/Desktop/MIGUEL FRANCISCO HTML/KIKILINO.jpeg" alt="Yack">
+                        <p>Yack 🐕💚</p>
+                    </div>
+                </div>
+<div class="fotos-contenedor" style="margin: 4rem 0;">
+    <div class="foto-item">
+        <img src="C:\Users\anlly\OneDrive\Desktop\MIGUEL FRANCISCO HTML\BOTITAS.jpeg" alt="Mi gatito">
+        <p>BOTITAS🐈‍⬛🤍</p>
+
+<p style="margin: 2rem 0; text-align:center;"> BOTITAS,es mi compañero más fiel y me ha acompañado durante un largo tiempo, siendo mi apoyo incondicional en todo momento, especialmente cuando atravieso crisis existenciales o momentos de desorden mental, él siempre ha estado presente. Ha sido mi compañero de cama y refugio de paz, además de ser un gatito de carácter alegre y lleno de energía. Tiene un don especial: percibe cuando me siento mal o tengo dolor, y con mucho cariño me soba la pancita y todas aquellas partes de mi cuerpo que me duelen, como si supiera exactamente dónde necesito consuelo y cuidado. Es mucho más que una mascota, es mi paz, mi refugio y uno de los tesoros más grandes y valiosos que tengo 🐈‍⬛🤍🖤</p>
+
+
+                <!-- MIS DEMONIOS 🖤 - AHORA SI BIEN ABAJO Y SEPARADO -->
+                <h3 style="color:#b888d4; margin:2rem 0 1rem; text-align:center !important; font-family: 'Georgia', 'Times New Roman', serif; font-style: italic; letter-spacing: 1px;">Mis demonios y lo que estoy superando 🖤</h3>
+                <p>Tengo cosas que sé que debo trabajar y mejorar, muchas veces me dejo llevar por mis impulsos, soy muy contestona y a veces suelo ignorar todo aquello que no sé o simplemente que no me cae bien. Pero a pesar de eso, siempre trato de mantenerme firme en mis decisiones y en lo que creo, eso es algo que nunca pierdo.</p>
+                <br>
+                <p>Y sin duda, lo que más me ha costado enfrentar es mi miedo enorme al agua, esa sensación de sentir que me ahogo me paralizaba mucho, pero hoy estoy trabajando en ello, poco a poco estoy tratando de superar ese miedo, sé que puedo y voy a lograrlo 💪🌊</p>
+
+                                <!-- RECUADRO DE LA FRASE CON LAS ONDAS -->
+                <div class="frase-destacada">
+                    <div class="onda-frase onda1-frase"></div>
+                    <div class="onda-frase onda2-frase"></div>
+                    <div class="onda-frase onda3-frase"></div>
+                    <span style="color:#000000;"><strong>"NO EXISTEN OBSTÁCULOS EN EL CAMINO, LOS OBSTÁCULOS SON EL CAMINO"</strong></span>
+                </div>
+
+                <p>Esta es la frase que siempre llevo presente y que me motiva a seguir adelante. También encuentro mucha inspiración en libros de autoconocimiento y autocontrol, siendo uno de mis favoritos No me puedes lastimar de David Goggins, que me ha enseñado a superar mis propios límites.</p>
+                <p>Hoy en día mi vida gira en torno a lo que me ayudará a cumplir mis sueños: me enfoco al máximo en mis estudios, mantengo mi disciplina haciendo ejercicio, y también trabajo para generar mis propios ingresos y ser independiente.</p>
+                <p>Mi mayor deseo es que cada persona que lea mi historia se lleve un pedacito de lo que soy, y que de alguna forma, por pequeña que sea, esto sirva para inspirarlos a perseguir lo que aman y a nunca rendirse.</p>
+            </div>
+        </section>
+
+        <section id="metas">
+            <h2>Metas y Propósito</h2>
+            <p style="font-size:1.1rem; background-color:rgba(255,255,255,0.95); color:#333; padding:1.5rem; border-radius:8px; border-left:4px solid #d8b4f8;">
+                Mi objetivo es formarme como profesional al servicio de mi país, combinando mi vocación por la medicina con el honor de pertenecer a las fuerzas armadas. Quiero ser un apoyo para quienes más lo necesitan, demostrando que con esfuerzo, disciplina y fe en uno mismo, cualquier sueño es posible.
+            </p>
+       <section id="contacto">
+    <h2 style="color:#b888d4; text-align:center; margin:3rem 0 2rem;">Contacto</h2>
+    <p style="text-align:center; font-size:1.1rem; background-color:rgba(255,255,255,0.95); color:#333; padding:1.5rem; border-radius:8px; border-left:4px solid #d8b4f8;">
+        Si quieres compartirme tus comentarios, palabras o simplemente saludar, puedes escribirme. Me encantaría saber qué te pareció mi historia.
+        <br><br>
+        📩 Correo electrónico: <a href="mailto:anllelymiguelfrancisco@gmail.com" style="color:#b888d4; text-decoration:none; font-weight:bold;">anllelymiguelfrancisco@gmail.com</a>
+    </p>
+</section>
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Mi Historia Personal | Todos los derechos reservados</p>
+    </footer>
+</body>
+</html>
+``                <p
